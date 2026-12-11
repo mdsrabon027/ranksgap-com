@@ -1,8 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import Faq from '../../components/Faq.astro';
+import PageHero from '../../components/PageHero.astro';
+import AuditBlock from '../../components/AuditBlock.astro';
 ---
-<BaseLayout title="Authors" description="Meet the people behind RanksGap.">
-<section class="hero-decor bg-gradient-to-br from-navy-950 via-navy-900 to-royal-600 px-4 py-16 text-white sm:px-6"><div class="mx-auto max-w-7xl"><p class="text-xs font-bold uppercase tracking-widest text-gold-400">RanksGap</p><h1 class="mt-3 max-w-3xl text-4xl font-black sm:text-5xl">Authors</h1><p class="mt-4 max-w-2xl text-lg text-slate-200">The people behind the work.</p><div class="mt-6 flex flex-wrap gap-3"><a href="/free-audit/" class="rounded-full bg-gold-400 px-6 py-3 font-bold text-navy-950">Get a Free Audit</a><a href="https://calendly.com/mdsrabon/quick-intro-call" target="_blank" rel="noopener" class="rounded-full border-2 border-white px-6 py-3 font-bold text-white">Book a Call</a></div></div></section><section class="mx-auto max-w-7xl px-4 py-14 sm:px-6"><a href="/author/your-name/" class="flex flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:shadow-xl sm:flex-row"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop" alt="Srabon" class="h-32 w-32 rounded-full object-cover" /><div><h2 class="text-2xl font-extrabold text-navy-950">Srabon</h2><p class="font-bold text-royal-600">SEO and Website Expert</p><p class="mt-2 max-w-xl text-slate-600">Professional AEO, GEO and core SEO expert. Writes the Insights articles and leads every audit and strategy at RanksGap.</p><span class="mt-3 inline-block font-bold text-royal-600">View profile →</span></div></a></section>
+<BaseLayout title="Author" description="The specialist behind RanksGap insights. Demo profile — real name, photo and bio go here.">
+<PageHero title="Meet the author" lead="The specialist behind RanksGap insights. Demo profile — real name, photo and bio go here." />
+<section class="section" style="background:#F8FAF9"><div class="wrap"><div class="author-card"><div class="avatar">YN</div><div>
+<span class="tag">Demo author</span><h2>Your Name</h2>
+<p>Demo bio — replace with real name, photo and credentials. SEO, AEO and GEO specialist helping businesses in every industry get found on Google, Maps and AI search.</p>
+<p><b>Expertise:</b> Technical SEO · Answer Engine Optimization · Generative Engine Optimization · Local SEO</p>
+<a class="btn btn-teal" href="/author/your-name/">View author profile</a></div></div></div></section>
+<AuditBlock />
 </BaseLayout>

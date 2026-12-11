@@ -1,0 +1,9 @@
+---
+import { CALENDLY } from '../data/site';
+const { title, lead, buttons = true } = Astro.props;
+---
+<section class="page-hero"><div class="wrap">
+  <h1>{title}</h1>
+  <p class="lead">{lead}</p>
+  {buttons && <><a class="btn btn-gold" href="/free-audit/">Get a Free Audit</a><a class="btn btn-outline" href={CALENDLY} target="_blank" rel="noopener">Book a Call</a></>}
+</div></section>

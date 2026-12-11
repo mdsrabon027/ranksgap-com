@@ -1,16 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import AuditBlock from '../../components/AuditBlock.astro';
+import { industries } from '../../data/site';
 ---
-<BaseLayout title="Industries" description="SEO, AEO and GEO for businesses in every industry — local services, healthcare, e-commerce, SaaS, hospitality and more.">
-<section class="hero-decor bg-gradient-to-br from-navy-950 via-navy-900 to-royal-600 px-4 py-16 text-white sm:px-6"><div class="mx-auto max-w-7xl"><p class="text-xs font-bold uppercase tracking-widest text-gold-400">Industries</p><h1 class="mt-3 max-w-3xl text-4xl font-black sm:text-5xl">Industries</h1><p class="mt-4 max-w-2xl text-lg text-slate-200">We do SEO for all industries — the process is proven, the strategy is tailored to your market.</p><div class="mt-6 flex flex-wrap gap-3"><a href="/free-audit/" class="rounded-full bg-gold-400 px-6 py-3 font-bold text-navy-950">Get a Free Audit</a><a href="https://calendly.com/mdsrabon/quick-intro-call" target="_blank" rel="noopener" class="rounded-full border-2 border-white px-6 py-3 font-bold text-white">Book a Call</a></div></div></section>
-<section class="hero-decor bg-gradient-to-br from-navy-950 via-navy-900 to-royal-600 py-14 text-white"><div class="mx-auto max-w-7xl px-4 sm:px-6"><p class="max-w-3xl text-lg text-slate-200">No fixed niche list. Whether you run a local service business, a clinic, an online store, a SaaS product or a hotel, the work is the same: technical health, local visibility, content that answers real questions, and authority that AI engines cite.</p>
-<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-<div class="rounded-3xl bg-white/10 p-6 text-white ring-1 ring-gold-400/30 backdrop-blur transition hover:-translate-y-1.5"><p class="text-3xl font-black text-gold-400">01</p><h3 class="mt-3 font-extrabold">Local Services</h3><p class="mt-2 text-sm text-slate-300">Map pack, reviews and calls for businesses serving customers nearby.</p></div>
-<div class="rounded-3xl bg-white/10 p-6 text-white ring-1 ring-gold-400/30 backdrop-blur transition hover:-translate-y-1.5"><p class="text-3xl font-black text-gold-400">02</p><h3 class="mt-3 font-extrabold">Healthcare</h3><p class="mt-2 text-sm text-slate-200">Trust, E-E-A-T and local pages for clinics and practices.</p></div>
-<div class="rounded-3xl bg-white/10 p-6 text-white ring-1 ring-gold-400/30 backdrop-blur transition hover:-translate-y-1.5"><p class="text-3xl font-black text-gold-400">03</p><h3 class="mt-3 font-extrabold">E-commerce &amp; SaaS</h3><p class="mt-2 text-sm text-slate-200">Technical SEO, product/category pages and AI citations.</p></div>
-<div class="rounded-3xl bg-gold-400 p-6 text-navy-950 shadow-xl transition hover:-translate-y-1.5"><p class="text-3xl font-black">04</p><h3 class="mt-3 font-extrabold">Hospitality &amp; More</h3><p class="mt-2 text-sm">Direct bookings, local search and reputation for hotels and venues — and any industry beyond.</p></div>
-</div>
-<div class="mt-8 flex flex-wrap gap-2"><span class="rounded-full bg-gold-400/15 px-3 py-1 text-xs font-bold text-gold-400 ring-1 ring-gold-400/40">Local services</span><span class="rounded-full bg-gold-400/15 px-3 py-1 text-xs font-bold text-gold-400 ring-1 ring-gold-400/40">Healthcare</span><span class="rounded-full bg-gold-400/15 px-3 py-1 text-xs font-bold text-gold-400 ring-1 ring-gold-400/40">E-commerce</span><span class="rounded-full bg-gold-400/15 px-3 py-1 text-xs font-bold text-gold-400 ring-1 ring-gold-400/40">SaaS</span><span class="rounded-full bg-gold-400/15 px-3 py-1 text-xs font-bold text-gold-400 ring-1 ring-gold-400/40">Hospitality</span><span class="rounded-full bg-gold-400/15 px-3 py-1 text-xs font-bold text-gold-400 ring-1 ring-gold-400/40">Every industry</span></div><p class="mt-6 text-sm text-slate-300">Demo page — industry examples are illustrative. Tell us your industry and we will show you the exact plan.</p></div></section>
-<CtaBand title="Your industry not listed?" text="That is the point — we work with every industry. Book a call and we will map your market." />
+<BaseLayout title="Industries" description="No fixed niche list and no one-size playbook. Whether you are local, national or online, the strategy is built around your market.">
+<PageHero title="SEO for every industry" lead="No fixed niche list and no one-size playbook. Whether you are local, national or online, the strategy is built around your market, your customers and your competitors." />
+<section class="section" style="background:#F8FAF9"><div class="wrap"><div class="grid2">
+{industries.map((t)=>(
+<article class="proj"><div class="body">
+<span class="tag">Sample result</span>
+<div style="margin:14px 0"><span class="metric" style="margin:0">{t.big} <small>{t.lbl}</small></span></div>
+<h3>{t.tab}</h3><p>{t.text}</p>
+<p><b>{t.chips.join(' · ')}</b></p>
+</div></article>))}
+</div></div></section>
+<AuditBlock />
 </BaseLayout>

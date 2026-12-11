@@ -1,8 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import Faq from '../../components/Faq.astro';
+import PageHero from '../../components/PageHero.astro';
+const cols=[
+ [['Home','/'],['Services','/services/'],['Technical SEO','/services/technical-seo/'],['Answer Engine Optimization','/services/answer-engine-optimization/'],['Generative Engine Optimization','/services/generative-engine-optimization/'],['Local SEO','/services/local-seo/'],['SEO Consulting','/services/seo-consulting/']],
+ [['Industries','/industries/'],['Case Studies','/case-studies/'],['Testimonials','/testimonials/'],['Insights','/insights/'],['About','/about/'],['Author','/author/'],['Your Name','/author/your-name/']],
+ [['Free Audit','/free-audit/'],['Pricing','/pricing/'],['Contact','/contact/'],['Privacy Policy','/privacy/'],['Terms','/terms/'],['Sitemap','/sitemap/']],
+];
 ---
-<BaseLayout title="Sitemap" description="All pages on RanksGap.com.">
-<section class="hero-decor bg-gradient-to-br from-navy-950 via-navy-900 to-royal-600 px-4 py-16 text-white sm:px-6"><div class="mx-auto max-w-7xl"><p class="text-xs font-bold uppercase tracking-widest text-gold-400">RanksGap</p><h1 class="mt-3 max-w-3xl text-4xl font-black sm:text-5xl">Sitemap</h1><p class="mt-4 max-w-2xl text-lg text-slate-200">Every page on this site.</p><div class="mt-6 flex flex-wrap gap-3"><a href="/free-audit/" class="rounded-full bg-gold-400 px-6 py-3 font-bold text-navy-950">Get a Free Audit</a><a href="https://calendly.com/mdsrabon/quick-intro-call" target="_blank" rel="noopener" class="rounded-full border-2 border-white px-6 py-3 font-bold text-white">Book a Call</a></div></div></section><section class="mx-auto max-w-7xl px-4 py-14 sm:px-6"><ul class="grid gap-2 sm:grid-cols-2 max-w-3xl"><li><a class="font-bold text-royal-600" href="/">Home</a></li><li><a class="font-bold text-royal-600" href="/services/">Services</a></li><li><a class="font-bold text-royal-600" href="/services/technical-seo/">Technical SEO</a></li><li><a class="font-bold text-royal-600" href="/services/answer-engine-optimization/">Answer Engine Optimization</a></li><li><a class="font-bold text-royal-600" href="/services/generative-engine-optimization/">Generative Engine Optimization</a></li><li><a class="font-bold text-royal-600" href="/services/local-seo/">Local SEO</a></li><li><a class="font-bold text-royal-600" href="/services/seo-consulting/">SEO Consulting</a></li><li><a class="font-bold text-royal-600" href="/industries/">Industries</a></li><li><a class="font-bold text-royal-600" href="/case-studies/">Case Studies</a></li><li><a class="font-bold text-royal-600" href="/testimonials/">Testimonials</a></li><li><a class="font-bold text-royal-600" href="/insights/">Insights</a></li><li><a class="font-bold text-royal-600" href="/about/">About</a></li><li><a class="font-bold text-royal-600" href="/contact/">Contact</a></li><li><a class="font-bold text-royal-600" href="/free-audit/">Free Audit</a></li><li><a class="font-bold text-royal-600" href="/pricing/">Pricing</a></li><li><a class="font-bold text-royal-600" href="/author/">Authors</a></li><li><a class="font-bold text-royal-600" href="/author/your-name/">Srabon — Author</a></li><li><a class="font-bold text-royal-600" href="/privacy/">Privacy</a></li><li><a class="font-bold text-royal-600" href="/terms/">Terms</a></li></ul></section>
+<BaseLayout title="Sitemap" description="Every page on this site.">
+<PageHero title="Sitemap" lead="Every page on this site." buttons={false} />
+<section class="section" style="background:#fff"><div class="wrap"><div class="sitemap-grid">
+{cols.map((col)=><div>{col.map(([label,href])=><a href={href}>{label}<small>{href}</small></a>)}</div>)}
+</div></div></section>
 </BaseLayout>

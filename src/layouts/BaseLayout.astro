@@ -1,121 +1,67 @@
 ---
 import '../styles/global.css';
-
-interface Props {
-  title: string;
-  description: string;
-  faq?: { q: string; a: string }[];
-  ogImage?: string;
-}
-const { title, description, faq, ogImage } = Astro.props;
+import { CALENDLY } from '../data/site';
+const { title, description, faq } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://ranksgap.com').href;
-const siteName = 'RanksGap';
-const nav = [
-  { href: '/services/', label: 'Services' },
-  { href: '/industries/', label: 'Industries' },
-  { href: '/case-studies/', label: 'Case Studies' },
-  { href: '/insights/', label: 'Insights' },
-  { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
-];
-const services = [
-  { href: '/services/technical-seo/', label: 'Technical SEO' },
-  { href: '/services/answer-engine-optimization/', label: 'Answer Engine Optimization' },
-  { href: '/services/generative-engine-optimization/', label: 'Generative Engine Optimization' },
-  { href: '/services/local-seo/', label: 'Local SEO' },
-  { href: '/services/seo-consulting/', label: 'SEO Consulting' },
-];
-const faqJson = faq ? JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-}) : null;
+const nav = [['Services','/services/'],['Industries','/industries/'],['Case Studies','/case-studies/'],['Insights','/insights/'],['About','/about/'],['Contact','/contact/']];
+const path = Astro.url.pathname;
+const faqJson = faq ? JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map((f)=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}) : null;
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- DEMO / PRE-LAUNCH: keep search engines out until the site goes live -->
-  <meta name="robots" content="noindex, nofollow" />
-  <title>{title} | {siteName}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={siteName} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
-  {ogImage && <meta property="og:image" content={ogImage} />}
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  {faqJson && <script type="application/ld+json" set:html={faqJson} />}
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>{title} | RanksGap</title><meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" /><meta property="og:site_name" content="RanksGap" />
+<meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+{faqJson && <script type="application/ld+json" set:html={faqJson} />}
 </head>
-<body class="bg-white text-slate-900 antialiased">
-  <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
-  <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="/" class="flex items-center gap-2 text-xl font-black tracking-tight text-navy-950">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-navy-950 to-royal-600 text-base text-gold-400">R</span>
-        Ranks<span class="text-royal-600">Gap</span>
-      </a>
-      <nav class="hidden items-center gap-6 text-sm font-semibold text-slate-700 lg:flex" aria-label="Main">
-        {nav.map((n) => <a class="hover:text-royal-600" href={n.href}>{n.label}</a>)}
-      </nav>
-      <div class="hidden items-center gap-2 lg:flex">
-        <a href="/free-audit/" class="rounded-full border-2 border-navy-950 px-4 py-2 text-sm font-bold text-navy-950 hover:bg-navy-950 hover:text-white">Free Audit</a>
-        <a href="https://calendly.com/mdsrabon/quick-intro-call" target="_blank" rel="noopener" class="rounded-full bg-gold-400 px-4 py-2 text-sm font-bold text-navy-950 shadow hover:bg-gold-500">Book a Call</a>
-      </div>
-      <details class="lg:hidden">
-        <summary class="cursor-pointer rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold">Menu</summary>
-        <div class="absolute right-4 top-16 flex w-64 flex-col gap-1 rounded-2xl border border-slate-100 bg-white p-3 shadow-xl">
-          {nav.map((n) => <a class="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-50" href={n.href}>{n.label}</a>)}
-          <a class="rounded-lg bg-gold-400 px-3 py-2 text-sm font-bold text-navy-950" href="/free-audit/">Free Audit</a>
-        </div>
-      </details>
+<body>
+<div class="demo-bar"><b>Demo preview</b> <span class="dot">•</span> sample content — real info bosano hobe <span class="dot">•</span> search engine: <b>noindex</b></div>
+<header class="site"><div class="wrap nav-row">
+  <a class="logo" href="/">Ranks<span class="gap">Gap</span><span class="dot">.</span></a>
+  <nav class="main" aria-label="Main">
+    {nav.map(([label,href]) => <a href={href} class={path.startsWith(href) ? 'active' : ''}>{label}</a>)}
+    <a class="btn btn-gold nav-cta" href="/free-audit/" style="margin-left:12px">Get a Free Audit</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu">☰</button>
+  <div class="mobile-menu" id="mobileMenu">
+    {nav.map(([label,href]) => <a href={href}>{label}</a>)}
+    <a class="btn btn-gold" href="/free-audit/">Get a Free Audit</a>
+  </div>
+</div></header>
+<main><slot /></main>
+<footer class="site"><div class="wrap">
+  <div class="footer-grid">
+    <div>
+      <a class="logo" href="/">Ranks<span class="gap">Gap</span><span class="dot">.</span></a>
+      <p>SEO, AEO, GEO and Local SEO for businesses in every industry — wherever your customers search.</p>
+      <a class="footer-call" href={CALENDLY} target="_blank" rel="noopener">Book a quick intro call →</a>
     </div>
-  </header>
-
-  <main id="main"><slot /></main>
-
-  <footer class="border-t-4 border-gold-400 bg-navy-950 text-slate-300">
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-      <div>
-        <p class="text-xl font-black text-white">Ranks<span class="text-gold-400">Gap</span></p>
-        <p class="mt-3 text-sm leading-relaxed">SEO, AEO and GEO for businesses in every industry. More visibility, more calls, more booked jobs.</p>
-        <p class="mt-4 rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold text-amber-200">Demo site — content is sample until real info is added. Not indexed by search engines.</p>
-      </div>
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wide text-white">Services</p>
-        <ul class="mt-3 space-y-2 text-sm">{services.map((s) => <li><a class="hover:text-gold-400" href={s.href}>{s.label}</a></li>)}</ul>
-      </div>
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wide text-white">Company</p>
-        <ul class="mt-3 space-y-2 text-sm">
-          <li><a class="hover:text-gold-400" href="/about/">About</a></li>
-          <li><a class="hover:text-gold-400" href="/case-studies/">Case Studies</a></li>
-          <li><a class="hover:text-gold-400" href="/testimonials/">Testimonials</a></li>
-          <li><a class="hover:text-gold-400" href="/insights/">Insights</a></li>
-          <li><a class="hover:text-gold-400" href="/pricing/">Pricing</a></li>
-          <li><a class="hover:text-gold-400" href="/author/">Authors</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wide text-white">Get started</p>
-        <ul class="mt-3 space-y-2 text-sm">
-          <li><a class="hover:text-gold-400" href="/free-audit/">Free SEO Audit</a></li>
-          <li><a class="hover:text-gold-400" href="https://calendly.com/mdsrabon/quick-intro-call" target="_blank" rel="noopener">Book a Call (Calendly)</a></li>
-          <li><a class="hover:text-gold-400" href="https://www.linkedin.com/in/mdsrabon" target="_blank" rel="noopener">LinkedIn — Srabon</a></li>
-          <li><a class="hover:text-gold-400" href="/contact/">Contact</a></li>
-          <li><a class="hover:text-gold-400" href="/privacy/">Privacy</a></li>
-          <li><a class="hover:text-gold-400" href="/terms/">Terms</a></li>
-        </ul>
-      </div>
+    <div><h4>Services</h4>
+      <a class="fl" href="/services/technical-seo/">Technical SEO</a>
+      <a class="fl" href="/services/answer-engine-optimization/">Answer Engine Optimization</a>
+      <a class="fl" href="/services/generative-engine-optimization/">Generative Engine Optimization</a>
+      <a class="fl" href="/services/local-seo/">Local SEO</a>
+      <a class="fl" href="/services/seo-consulting/">SEO Consulting</a>
     </div>
-    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-400">© {new Date().getFullYear()} RanksGap — Demo build. All results and prices shown are samples.</div>
-  </footer>
-</body>
-</html>
+    <div><h4>Company</h4>
+      <a class="fl" href="/about/">About</a><a class="fl" href="/industries/">Industries</a>
+      <a class="fl" href="/case-studies/">Case Studies</a><a class="fl" href="/testimonials/">Testimonials</a>
+      <a class="fl" href="/insights/">Insights</a><a class="fl" href="/author/">Author</a>
+    </div>
+    <div><h4>Get started</h4>
+      <a class="fl" href="/free-audit/">Free Audit</a><a class="fl" href="/pricing/">Pricing</a>
+      <a class="fl" href="/contact/">Contact</a><a class="fl" href="/privacy/">Privacy Policy</a>
+      <a class="fl" href="/terms/">Terms</a><a class="fl" href="/sitemap/">Sitemap</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 RanksGap.com — demo preview, sample content.</span><span>Technical SEO · AEO · GEO · Local SEO</span></div>
+</div></footer>
+<script>document.getElementById('burger')?.addEventListener('click',()=>document.getElementById('mobileMenu')?.classList.toggle('open'));</script>
+</body></html>

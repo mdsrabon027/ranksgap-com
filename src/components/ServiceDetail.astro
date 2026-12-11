@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import AuditBlock from './AuditBlock.astro';
+import ServiceCard from './ServiceCard.astro';
+import Cards from './Cards.astro';
+import { services } from '../data/site';
+const { title, hero, lead, heading, items, href } = Astro.props;
+const others = services.filter((s)=>s.href!==href).slice(0,3).map((s,i)=>({...s,num:String(i+1).padStart(2,'0')}));
+const stages=[
+ {cat:'Stage 1 · Check',title:'Audit first',text:'We measure where you stand against your top three competitors before recommending anything.',bar:'linear-gradient(90deg,#1E40AF,#60A5FA)',catbg:'#EFF6FF',catc:'#0B2447',href:'#'},
+ {cat:'Stage 2 · Fix',title:'Highest impact first',text:'Fixes are ordered by how quickly they can turn into visibility and enquiries.',bar:'linear-gradient(90deg,#7C3AED,#C084FC)',catbg:'#F5F3FF',catc:'#5B21B6',href:'#'},
+ {cat:'Stage 3 · Grow',title:'Measured monthly',text:'Plain-language reports tied to rankings, enquiries and revenue.',bar:'linear-gradient(90deg,#D97706,#FBBF24)',catbg:'#FFFBEB',catc:'#92400E',href:'#'},
+];
+---
+<BaseLayout title={title} description={lead}>
+<PageHero title={hero} lead={lead} />
+<section class="section" style="background:#F8FAF9"><div class="wrap">
+<span class="kicker">What you get</span><h2 class="title">{heading}</h2>
+<div class="get-grid" style="margin-top:44px">{items.map(([t,d])=><div class="get"><b>{t}</b><span>{d}</span></div>)}</div>
+</div></section>
+<section class="section" style="background:#fff"><div class="wrap">
+<h2 class="plain">How it works</h2>
+<div class="grid3">{stages.map((p)=><Cards kind="post" item={p} link={false} />)}</div>
+<h2 class="plain" style="margin-top:64px">Other services</h2>
+<div class="grid3">{others.map((s)=><ServiceCard {...s} />)}</div>
+</div></section>
+<AuditBlock />
+</BaseLayout>

@@ -1,224 +1,149 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import CtaBand from '../components/CtaBand.astro';
-import Faq from '../components/Faq.astro';
-import { services, cases, testimonials, homeFaq } from '../data/site';
-import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).filter((p) => !p.data.draft).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
-const postBars = ['from-sky-400 to-blue-600', 'from-violet-400 to-purple-600', 'from-amber-400 to-orange-500'];
-
+import AuditBlock from '../components/AuditBlock.astro';
+import Cards from '../components/Cards.astro';
+import { services, cases, testimonials, posts, homeFaq, industries, CALENDLY } from '../data/site';
 const problems = [
-  { id: 'invisible', label: "We're invisible on Google Maps", answer: 'We fix your Google Business Profile, local citations and location pages so nearby customers find you first — not your competitors.', tint: 'bg-sky-50 border-sky-200', num: 'bg-sky-600' },
-  { id: 'calls', label: 'We get calls but few bookings', answer: 'We fix the pages and reviews that convince people to book: clear services, trust signals, fast load and easy contact.', tint: 'bg-amber-50 border-amber-200', num: 'bg-amber-500' },
-  { id: 'ads', label: 'We rely too much on paid ads', answer: 'We build organic and AI-search visibility that keeps bringing enquiries after the ad budget stops.', tint: 'bg-violet-50 border-violet-200', num: 'bg-violet-600' },
-];
-const tabs = [
-  { id: 'visibility', label: 'Local Visibility', text: 'Map-pack rankings, Google Business Profile and local pages — for any business that serves customers nearby.' },
-  { id: 'traffic', label: 'Organic Traffic', text: 'Technical SEO and content that ranks for the searches your customers actually type.' },
-  { id: 'ai', label: 'AI Answers', text: 'AEO and GEO so AI search engines cite your business in their answers.' },
-  { id: 'conversion', label: 'Conversion', text: 'Faster pages, clearer offers and review systems that turn visitors into booked jobs and sales.' },
-];
-const steps = [
-  { n: '1', t: 'Check', d: 'Free local SEO & Google Business Profile audit', m: 'Week 1 · You get a ranked fix list', tint: 'bg-sky-50', grad: 'from-sky-500 to-blue-700', big: 'text-sky-100' },
-  { n: '2', t: 'Fix', d: 'Website, listings, reviews & service pages', m: 'Weeks 2–4 · The foundations go live', tint: 'bg-amber-50', grad: 'from-amber-400 to-orange-600', big: 'text-amber-100' },
-  { n: '3', t: 'Grow', d: 'Map-pack visibility, calls & booked jobs', m: 'Month 2+ · Rankings, citations & reporting', tint: 'bg-emerald-50', grad: 'from-emerald-400 to-green-600', big: 'text-emerald-100' },
+  { n:'01', bg:'#EFF6FF', q:'“Customers can’t find us on Google.”', s:'Your site, content or local presence is holding you back.', a:'We start with a full search visibility audit — technical health, rankings, local presence and AI answers — then fix what is keeping you invisible, in impact order.' },
+  { n:'02', bg:'#FFFBEB', q:'“We get traffic, but it doesn’t convert.”', s:'Visitors arrive, then leave without enquiring or buying.', a:'We rebuild key pages around the questions buyers ask, add clear next steps, and track exactly which searches turn into enquiries and sales.' },
+  { n:'03', bg:'#F5F3FF', q:'“AI answers recommend our competitors.”', s:'ChatGPT and Gemini shortlist someone else.', a:'GEO work builds the citations, reviews and clear service information AI models use — so your business becomes the recommendation.' },
 ];
 ---
-<BaseLayout title="SEO, AEO & GEO for Businesses in Every Industry" description="RanksGap is a light, fast SEO agency for technical SEO, answer engine optimization, generative engine optimization, local SEO and SEO consulting. Get a free audit and more calls, rankings and booked jobs." faq={homeFaq}>
-  <!-- HERO -->
-  <section class="hero-decor bg-gradient-to-br from-navy-950 via-navy-900 to-royal-600 text-white">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
-      <div>
-        <p class="inline-block rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold-400 ring-1 ring-gold-400/40">SEO · AEO · GEO — All Industries</p>
-        <h1 class="mt-5 text-4xl font-black leading-[1.05] sm:text-5xl lg:text-6xl">Get found on Google <span class="text-gold-400">and in AI answers.</span></h1>
-        <p class="mt-5 max-w-xl text-lg text-slate-200">Technical SEO, answer engine optimization and generative engine optimization for businesses in every industry — more visibility, more calls, more booked jobs.</p>
-        <!-- Compact free-audit form, like the demo -->
-        <form action="/free-audit/" method="get" class="mt-8 max-w-xl rounded-3xl bg-white p-3 shadow-2xl sm:flex sm:items-center sm:gap-2">
-          <label class="sr-only" for="hero-site">Your website</label>
-          <input id="hero-site" name="website" type="text" placeholder="Your website URL" class="w-full flex-1 rounded-2xl px-4 py-3 text-sm font-semibold text-navy-950 outline-none placeholder:text-slate-400" />
-          <label class="sr-only" for="hero-email">Your email</label>
-          <input id="hero-email" name="email" type="email" placeholder="Email" class="mt-2 w-full flex-1 rounded-2xl px-4 py-3 text-sm font-semibold text-navy-950 outline-none placeholder:text-slate-400 sm:mt-0" />
-          <button type="submit" class="mt-2 w-full shrink-0 rounded-2xl bg-gold-400 px-6 py-3 font-bold text-navy-950 shadow hover:bg-gold-500 sm:mt-0 sm:w-auto">Free Audit →</button>
-        </form>
-        <div class="mt-5 flex flex-wrap items-center gap-4">
-          <a href="https://calendly.com/mdsrabon/quick-intro-call" target="_blank" rel="noopener" class="rounded-full border-2 border-white px-6 py-2.5 font-bold text-white hover:bg-white hover:text-navy-950">Book a Call</a>
-          <p class="text-sm text-slate-300">★ Demo — sample results shown. Free audit, no obligation.</p>
-        </div>
-      </div>
-      <div class="relative mx-auto w-fit">
-        <div class="absolute -inset-4 rounded-full border-2 border-dashed border-gold-400/50"></div>
-        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop" alt="Srabon, SEO and Website Expert at RanksGap — demo photo" class="relative h-80 w-80 rounded-full border-8 border-gold-400 object-cover shadow-2xl sm:h-[26rem] sm:w-[26rem]" loading="eager" fetchpriority="high" />
-        <div class="absolute -left-4 top-8 rounded-2xl bg-white px-4 py-2 text-navy-950 shadow-xl sm:-left-10"><p class="text-xl font-black text-royal-600">+112%</p><p class="text-[11px] font-bold text-slate-500">Demo: calls in 6 months</p></div>
-        <div class="absolute -right-2 bottom-14 rounded-2xl bg-white px-4 py-2 text-navy-950 shadow-xl sm:-right-8"><p class="text-xl font-black text-royal-600">3.2x</p><p class="text-[11px] font-bold text-slate-500">Demo: AI citations</p></div>
-        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold-400 px-5 py-2 text-sm font-bold text-navy-950 shadow-lg">Srabon · SEO &amp; Website Expert</div>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="SEO, AEO & GEO for Businesses in Every Industry" description="RanksGap helps businesses in every industry rank on Google, get found locally, and get recommended by AI search — with SEO, AEO, GEO and Local SEO in one clear plan." faq={homeFaq}>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Close the gap between <span class="u-gold">searching</span> and calling you.</h1>
+    <p class="lead">RanksGap helps businesses in every industry rank on Google, get found locally, and get recommended by AI search — with SEO, AEO, GEO and Local SEO in one clear plan.</p>
+    <div class="cta-row"><a class="btn btn-gold" href="/free-audit/">Get a Free Audit</a><a class="btn btn-outline" href={CALENDLY} target="_blank" rel="noopener">Book a Call</a></div>
+    <p class="hero-note">Free audit · Plain-language reporting · For local, national &amp; online businesses in every industry</p>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-halo"></div>
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop" alt="Smiling professional — demo photo" fetchpriority="high" />
+    <span class="hdot" style="left:8%;top:4%;width:20px;height:20px;background:#FBBF24"></span>
+    <span class="hdot" style="right:6%;top:10%;width:38px;height:38px;background:rgba(255,255,255,.9)"></span>
+    <span class="hdot" style="left:38%;bottom:0;width:28px;height:28px;background:#FBBF24"></span>
+    <div class="float-card"><span class="tag">Sample</span><div class="big">Search visibility ↑</div><div class="small">Demo result card — real client numbers go here.</div></div>
+  </div>
+</div></section>
 
-  <!-- RESULTS BAND -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6">
-    <div class="hero-decor relative z-10 -mt-10 grid grid-cols-2 gap-4 rounded-3xl bg-gradient-to-r from-navy-950 to-royal-600 p-7 shadow-2xl ring-1 ring-gold-400/40 lg:grid-cols-4">
-      {[['+112%', 'Demo: calls in 6 months'], ['+87%', 'Demo: organic revenue'], ['3.2x', 'Demo: AI citations'], ['150+', 'Demo: 5-star reviews']].map(([n, l]) => (
-        <div class="text-center"><p class="text-3xl font-black text-gold-400 sm:text-4xl">{n}</p><p class="mt-1 text-xs font-semibold text-slate-200">{l}</p></div>
-      ))}
-    </div>
-    <p class="mt-3 text-center text-xs text-slate-400">All figures on this site are demo samples until real client results are added.</p>
-  </section>
+<section class="proof"><div class="wrap proof-grid">
+  {[['120+','sample audits completed'],['3.2×','sample average enquiry growth'],['48 hrs','free audit turnaround'],['5','services, one clear plan']].map(([n,l])=>(
+    <div><div class="num">{n}</div><div class="lbl">{l}</div><div class="bar"></div></div>
+  ))}
+</div></section>
 
-  <!-- SERVICES -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-    <p class="text-sm font-bold uppercase tracking-widest text-royal-600">What we do</p>
-    <h2 class="mt-2 text-3xl font-extrabold text-navy-950 sm:text-4xl">Services that rank you — on Google and in AI</h2>
-    <p class="mt-3 max-w-2xl text-slate-600">Five services, one goal: be the business customers find first, wherever they search.</p>
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((s) => <ServiceCard {...s} />)}
-      <a href="/services/" class="group hero-decor flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 to-royal-600 p-6 text-white shadow-sm ring-1 ring-gold-400/40 transition hover:-translate-y-2 hover:shadow-2xl">
-        <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-400 text-2xl text-navy-950 shadow-lg">✦</span>
-        <span><h3 class="mt-4 text-xl font-extrabold">See all services</h3><p class="mt-2 text-sm text-slate-200">Compare the five services and pick the right starting point for your business.</p></span>
-        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold-400">All services <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gold-400 text-navy-950 transition group-hover:translate-x-1">→</span></span>
-      </a>
-    </div>
-  </section>
+<section class="section" style="background:#F8FAF9"><div class="wrap">
+  <h2 class="title">Some of our latest work <span class="tag">Demo</span></h2>
+  <p class="sub">Sample case studies showing the format. Real client stories, numbers and photos replace these before launch.</p>
+  <div class="grid2">{cases.map((c)=><Cards kind="case" item={c} />)}</div>
+  <div class="center mt44"><a class="btn btn-ghost" href="/case-studies/">Browse all case studies</a></div>
+</div></section>
 
-  <!-- CHECK FIX GROW -->
-  <section class="bg-cream py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-center text-3xl font-extrabold text-navy-950 sm:text-4xl">Check. Fix. Grow.</h2>
-      <p class="mx-auto mt-3 max-w-2xl text-center text-slate-600">A simple three-step journey — no jargon, no guessing.</p>
-      <div class="relative mt-10 grid gap-5 md:grid-cols-3">
-        <div class="absolute left-0 right-0 top-10 hidden border-t-2 border-dashed border-slate-300 md:block"></div>
-        {steps.map((s) => (
-          <div class={`relative overflow-hidden rounded-3xl ${s.tint} p-6 shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-1.5 hover:shadow-xl`}>
-            <span class={`absolute -right-2 -top-6 text-[96px] font-black leading-none ${s.big}`}>{s.n}</span>
-            <span class={`relative inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${s.grad} text-xl font-black text-white shadow-lg`}>{s.n}</span>
-            <h3 class="relative mt-4 text-xl font-extrabold text-navy-950">{s.t}</h3>
-            <p class="relative mt-2 text-sm text-slate-600">{s.d}</p>
-            <p class="relative mt-4 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-navy-950 shadow-sm">{s.m}</p>
-          </div>
-        ))}
-      </div>
-      <div class="mt-8 text-center"><a href="/free-audit/" class="inline-block rounded-full bg-gold-400 px-7 py-3 font-bold text-navy-950 shadow hover:bg-gold-500">Start with Step 1 — Free Audit →</a></div>
-    </div>
-  </section>
+<section class="section" style="background:#fff"><div class="wrap">
+  <span class="kicker">Sound familiar?</span>
+  <h2 class="title">Pick your problem</h2>
+  <p class="sub">Three problems we hear from business owners in every industry. Choose yours to see the fix.</p>
+  <div class="problem-grid" id="problems">
+    {problems.map((p,i)=>(
+      <button class={`problem ${i===0?'selected':''}`} style={`background:${i===0?'':p.bg}`} data-q={p.q} data-a={p.a} aria-pressed={i===0?'true':'false'}>
+        <span class="n">{p.n}</span><span class="q">{p.q}</span><span class="s">{p.s}</span>
+      </button>
+    ))}
+  </div>
+  <div class="answer"><div><h3 id="answerQ">{problems[0].q}</h3><p id="answerA">{problems[0].a}</p></div><a class="btn btn-gold" href="/free-audit/">Start with a free audit</a></div>
+</div></section>
+<script>
+  const btns=[...document.querySelectorAll('.problem')];
+  const bgs=['#EFF6FF','#FFFBEB','#F5F3FF'];
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{
+    btns.forEach((x,j)=>{x.classList.remove('selected');x.style.background=bgs[j];x.setAttribute('aria-pressed','false')});
+    b.classList.add('selected');b.style.background='';b.setAttribute('aria-pressed','true');
+    document.getElementById('answerQ').textContent=b.dataset.q;
+    document.getElementById('answerA').textContent=b.dataset.a;
+  }));
+</script>
 
-  <!-- PICK YOUR PROBLEM -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-    <h2 class="text-3xl font-extrabold text-navy-950 sm:text-4xl">Pick your problem</h2>
-    <p class="mt-3 text-slate-600">Click one — get the plain answer.</p>
-    <div class="mt-8 grid gap-4 lg:grid-cols-3" id="problems">
-      {problems.map((p, i) => (
-        <button data-problem={p.id} aria-pressed={i === 0 ? 'true' : 'false'} class={`problem-btn relative overflow-hidden rounded-3xl border-2 p-6 text-left shadow-sm ${p.tint} ${i === 0 ? 'is-selected' : ''}`}>
-          <span class={`inline-flex h-11 w-11 items-center justify-center rounded-full ${p.num} text-lg font-black text-white shadow`}>{i + 1}</span>
-          <span class="mt-3 block text-lg font-extrabold text-navy-950">{p.label}</span>
-          <span class="mt-2 block text-sm leading-relaxed text-slate-600">{p.answer}</span>
-        </button>
-      ))}
-    </div>
-    <script>
-      const btns = document.querySelectorAll('.problem-btn');
-      btns.forEach((b) => b.addEventListener('click', () => {
-        btns.forEach((x) => { x.classList.remove('is-selected'); x.setAttribute('aria-pressed', 'false'); });
-        b.classList.add('is-selected'); b.setAttribute('aria-pressed', 'true');
-      }));
-    </script>
-  </section>
+<section class="section why"><div class="wrap why-grid">
+  <div>
+    <span class="kicker on-navy">Why RanksGap?</span>
+    <h2>Clearer search.<br/>More <span class="u-gold">customers</span>.</h2>
+    <p>No jargon, no vanity reports. One specialist plan across Google, Maps and AI search — measured by enquiries, sales and growth.</p>
+    <a class="btn btn-white" href="/about/">About RanksGap</a>
+  </div>
+  <div class="shapes" aria-hidden="true">
+    <div style="background:#FBBF24;border-radius:999px 999px 0 0"></div>
+    <div style="background:#fff;border-radius:0 0 999px 999px"></div>
+    <div style="background:#2563EB;border-radius:999px 999px 0 0"></div>
+    <div style="background:#DBEAFE;border-radius:999px 0 0 999px"></div>
+    <div style="background:#93C5FD;border-radius:50%"></div>
+    <div style="background:rgba(251,191,36,.85);border-radius:0 999px 999px 0"></div>
+  </div>
+</div></section>
 
-  <!-- INDUSTRIES / OUTCOME TABS : navy gradient, gold numbers & chips -->
-  <section class="hero-decor bg-gradient-to-br from-navy-950 via-navy-900 to-royal-600 py-16 text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <p class="text-sm font-bold uppercase tracking-widest text-gold-400">Every industry</p>
-      <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">What we improve, by outcome</h2>
-      <div class="mt-8 flex flex-wrap gap-2" id="tabs">
-        {tabs.map((t, i) => <button data-tab={t.id} data-num={String(i + 1).padStart(2, '0')} class={`tab-btn rounded-full px-5 py-2.5 text-sm font-bold ring-1 ring-white/30 ${i === 0 ? 'bg-gold-400 text-navy-950' : 'bg-white/10 text-white hover:bg-white/20'}`}>{t.label}</button>)}
-      </div>
-      <div id="tab-panel" class="mt-5 flex items-start gap-5 rounded-3xl bg-white/10 p-8 ring-1 ring-gold-400/40 backdrop-blur">
-        <span id="tab-num" class="text-5xl font-black text-gold-400">01</span>
-        <div>
-          <p id="tab-text" class="text-lg leading-relaxed">{tabs[0].text}</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {['Local services', 'Healthcare', 'E-commerce', 'SaaS', 'Hospitality', 'And more'].map((c) => <span class="rounded-full bg-gold-400/15 px-3 py-1 text-xs font-bold text-gold-400 ring-1 ring-gold-400/40">{c}</span>)}
-          </div>
-        </div>
-      </div>
-    </div>
-    <script define:vars={{ tabs }}>
-      const data = Object.fromEntries(tabs.map((t) => [t.id, t.text]));
-      const btns = document.querySelectorAll('.tab-btn');
-      const panel = document.getElementById('tab-text');
-      const num = document.getElementById('tab-num');
-      btns.forEach((b) => b.addEventListener('click', () => {
-        btns.forEach((x) => { x.classList.remove('bg-gold-400','text-navy-950'); x.classList.add('bg-white/10','text-white'); });
-        b.classList.add('bg-gold-400','text-navy-950'); b.classList.remove('bg-white/10','text-white');
-        if (panel) panel.textContent = data[b.dataset.tab];
-        if (num) num.textContent = b.dataset.num;
-      }));
-    </script>
-  </section>
+<section class="section framework"><div class="wrap fw-grid">
+  <div><h2>A simple 3-stage framework to grow local visibility</h2><a class="btn btn-white" href="/services/">See how we make it work</a></div>
+  <div>
+    <div class="stage"><div class="orb" style="background:rgba(251,191,36,.35)"><i style="width:34px;height:34px;background:#FBBF24"></i></div><div><h3><span class="sn">01</span>Check</h3><p>We audit your website, rankings, content, reviews and AI visibility — plus your top three competitors.</p><p class="meta">Free audit · delivered in 48 hours</p></div></div>
+    <div class="stage"><div class="orb" style="background:rgba(37,99,235,.35)"><i style="width:30px;height:30px;background:#2563EB"></i></div><div><h3><span class="sn">02</span>Fix</h3><p>Technical issues, categories, service pages and schema are corrected so search engines and AI can trust you.</p><p class="meta">First fixes live in weeks, not months</p></div></div>
+    <div class="stage"><div class="orb" style="background:rgba(147,197,253,.30)"><i style="width:38px;height:38px;background:#60A5FA"></i></div><div><h3><span class="sn">03</span>Grow</h3><p>Reviews, content and authority build month after month, tracked against enquiries and revenue.</p><p class="meta">Monthly plain-language reporting</p></div></div>
+  </div>
+</div></section>
 
-  <!-- CASE STUDIES -->
-  <section class="bg-cream py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div><h2 class="text-3xl font-extrabold text-navy-950 sm:text-4xl">Results across industries</h2><p class="mt-2 text-slate-600">Demo case studies — sample results, real-style photos.</p></div>
-        <a href="/case-studies/" class="font-bold text-royal-600 hover:underline">All case studies →</a>
-      </div>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {cases.map((c) => (
-          <a href="/case-studies/" class="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-2 hover:shadow-2xl">
-            <div class="relative overflow-hidden">
-              <img src={c.img} alt={c.industry} class="h-44 w-full object-cover transition duration-500 group-hover:scale-110" loading="lazy" />
-              <span class="absolute inset-0 bg-gradient-to-t from-navy-950/70 to-transparent"></span>
-              <span class="absolute bottom-3 left-3 rounded-full bg-gold-400 px-3 py-1 text-xs font-black text-navy-950 shadow">{c.metric} {c.metricLabel}</span>
-            </div>
-            <div class="p-5">
-              <p class="text-xs font-bold uppercase tracking-widest text-royal-600">{c.industry}</p>
-              <h3 class="mt-1 font-extrabold text-navy-950">{c.title}</h3>
-              <span class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-royal-600">Read case study →</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+<section class="section services-bg"><div class="wrap">
+  <span class="kicker">Services</span>
+  <h2 class="title">Everything search, in one place</h2>
+  <p class="sub">Five services that cover how customers find you today — Google results, local search, and AI answers.</p>
+  <div class="grid3">
+    {services.map((s)=><ServiceCard {...s} />)}
+    <article class="svc svc-cta"><span class="ghost">?</span><h3>Not sure where to start?</h3><p>The free audit shows which service would bring enquiries fastest for your market.</p><a class="btn btn-gold" href="/free-audit/">Get the free audit →</a></article>
+  </div>
+</div></section>
 
-  <!-- TESTIMONIALS : dark navy section -->
-  <section class="hero-decor bg-navy-950 py-16 text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-center text-3xl font-extrabold sm:text-4xl">What clients say</h2>
-      <p class="mt-2 text-center text-gold-400">★★★★★ <span class="text-sm text-slate-300">Demo testimonials — samples until real reviews are added</span></p>
-      <div class="mt-8 grid gap-5 md:grid-cols-3">
-        {testimonials.map((t) => (
-          <figure class="rounded-3xl bg-white/5 p-6 ring-1 ring-gold-400/30 transition hover:-translate-y-1.5 hover:bg-white/10">
-            <span class="text-5xl font-black leading-none text-gold-400">“</span>
-            <blockquote class="mt-1 text-sm leading-relaxed text-slate-200">{t.quote}</blockquote>
-            <figcaption class="mt-4 text-sm font-bold text-gold-400">{t.name} <span class="block font-normal text-slate-300">{t.role}</span></figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
+<section class="section" style="background:#fff"><div class="wrap">
+  <span class="kicker">Industries</span>
+  <h2 class="title">Whatever your industry, search is where customers start</h2>
+  <p class="sub">No fixed niche list. The strategy adapts to your market — these are the outcomes we build toward.</p>
+  <div class="tabs" id="indTabs">{industries.map((t,i)=><button class={`tab ${i===0?'selected':''}`} data-i={i}>{t.tab}</button>)}</div>
+  <div class="tab-panel">
+    <div><span class="tag">Sample result</span><div class="big" id="indBig">{industries[0].big}</div><div class="lbl" id="indLbl">{industries[0].lbl}</div></div>
+    <div><h3 id="indTitle">{industries[0].tab}</h3><p id="indText">{industries[0].text}</p><div class="chips" id="indChips">{industries[0].chips.map((c)=><span class="chip">{c}</span>)}</div></div>
+  </div>
+  <div class="center mt44"><a class="btn btn-ghost" href="/industries/">More about industries</a></div>
+</div></section>
+<script define:vars={{ industries }}>
+  const tabs=[...document.querySelectorAll('#indTabs .tab')];
+  tabs.forEach((b)=>b.addEventListener('click',()=>{
+    tabs.forEach((x)=>x.classList.remove('selected'));b.classList.add('selected');
+    const t=industries[Number(b.dataset.i)];
+    document.getElementById('indBig').textContent=t.big;
+    document.getElementById('indLbl').textContent=t.lbl;
+    document.getElementById('indTitle').textContent=t.tab;
+    document.getElementById('indText').textContent=t.text;
+    document.getElementById('indChips').innerHTML=t.chips.map((c)=>`<span class="chip">${c}</span>`).join('');
+  }));
+</script>
 
-  <!-- INSIGHTS : coloured top bars -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div><p class="text-sm font-bold uppercase tracking-widest text-royal-600">Insights</p><h2 class="mt-2 text-3xl font-extrabold text-navy-950 sm:text-4xl">SEO, AEO &amp; GEO, explained plainly</h2></div>
-      <a href="/insights/" class="font-bold text-royal-600 hover:underline">All insights →</a>
-    </div>
-    <div class="mt-8 grid gap-5 md:grid-cols-3">
-      {posts.map((p, i) => (
-        <a href={`/insights/${p.id.replace(/\.md$/, '')}/`} class="group relative overflow-hidden rounded-3xl border border-slate-100 bg-white p-6 pt-7 shadow-sm transition hover:-translate-y-2 hover:shadow-2xl">
-          <span class={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${postBars[i % postBars.length]}`}></span>
-          <span class="rounded-full bg-gold-400 px-3 py-1 text-xs font-bold text-navy-950">{p.data.category}</span>
-          <h3 class="mt-3 text-xl font-extrabold text-navy-950">{p.data.title}</h3>
-          <p class="mt-2 text-sm text-slate-600">{p.data.description}</p>
-          <p class="mt-4 text-xs font-semibold text-slate-500">{p.data.pubDate.toDateString()} · {p.data.author}</p>
-          <span class="mt-3 inline-block text-sm font-bold text-royal-600">Read article →</span>
-        </a>
-      ))}
-    </div>
-  </section>
+<section class="section" style="background:#F8FAF9"><div class="wrap">
+  <span class="kicker">Insights</span>
+  <h2 class="title">Latest thinking</h2>
+  <div class="grid3" style="margin-top:44px">{posts.map((p)=><Cards kind="post" item={p} />)}</div>
+</div></section>
 
-  <div class="bg-cream"><Faq items={homeFaq} /></div>
-  <CtaBand title="Not sure where to start?" text="Get a free audit first. You'll see exactly what's holding your rankings back — and what to fix first." />
+<section class="section" style="background:#fff"><div class="wrap">
+  <span class="kicker">Testimonials</span>
+  <h2 class="title">What clients say <span class="tag">Demo</span></h2>
+  <div class="grid3" style="margin-top:44px">{testimonials.map((t)=><Cards kind="quote" item={t} />)}</div>
+  <div class="center mt44"><a class="btn btn-ghost" href="/testimonials/">All testimonials</a></div>
+</div></section>
+
+<section class="section" style="background:#F8FAF9"><div class="wrap">
+  <h2 class="title">Common questions</h2>
+  <div class="faq" style="margin-top:44px">
+    {homeFaq.map((f)=><details><summary>{f.q}</summary><p class="a">{f.a}</p></details>)}
+  </div>
+</div></section>
+
+<AuditBlock />
 </BaseLayout>

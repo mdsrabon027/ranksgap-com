@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import AuditBlock from '../../components/AuditBlock.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { services } from '../../data/site';
 ---
-<BaseLayout title="Services" description="Technical SEO, AEO, GEO, Local SEO and SEO Consulting for businesses in every industry.">
-<section class="hero-decor bg-gradient-to-br from-navy-950 via-navy-900 to-royal-600 px-4 py-16 text-white sm:px-6"><div class="mx-auto max-w-7xl"><p class="text-xs font-bold uppercase tracking-widest text-gold-400">Services</p><h1 class="mt-3 max-w-3xl text-4xl font-black sm:text-5xl">Services</h1><p class="mt-4 max-w-2xl text-lg text-slate-200">Five services, one goal: be found first — on Google and in AI answers.</p><div class="mt-6 flex flex-wrap gap-3"><a href="/free-audit/" class="rounded-full bg-gold-400 px-6 py-3 font-bold text-navy-950">Get a Free Audit</a><a href="https://calendly.com/mdsrabon/quick-intro-call" target="_blank" rel="noopener" class="rounded-full border-2 border-white px-6 py-3 font-bold text-white">Book a Call</a></div></div></section>
-<section class="mx-auto max-w-7xl px-4 py-14 sm:px-6"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{services.map((s) => <ServiceCard {...s} />)}<a href="/free-audit/" class="group hero-decor flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 to-royal-600 p-6 text-white ring-1 ring-gold-400/40 transition hover:-translate-y-2 hover:shadow-2xl"><span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-400 text-2xl text-navy-950 shadow-lg">✦</span><span><h3 class="mt-4 text-xl font-extrabold">Not sure where to start?</h3><p class="mt-2 text-sm text-slate-200">Get a free audit and we will tell you honestly which service moves the needle first.</p></span><span class="mt-5 text-sm font-bold text-gold-400">Get a Free Audit →</span></a></div></section>
-<CtaBand title="Not sure which service you need?" text="Get a free audit — we will tell you honestly what will move the needle first." />
+<BaseLayout title="Services" description="Five specialist services, one goal: more enquiries and sales from the searches your customers already make.">
+<PageHero title="SEO services that cover Google, Maps and AI search" lead="Five specialist services, one goal: more enquiries and sales from the searches your customers already make." />
+<section class="section services-bg"><div class="wrap"><div class="grid3">
+{services.map((s)=><ServiceCard {...s} />)}
+<article class="svc svc-cta"><span class="ghost">?</span><h3>Free audit first</h3><p>Not sure which service fits? The audit tells you, with competitor proof.</p><a class="btn btn-gold" href="/free-audit/">Get the free audit →</a></article>
+</div></div></section>
+<AuditBlock />
 </BaseLayout>

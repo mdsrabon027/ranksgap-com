@@ -1,0 +1,30 @@
+---
+const { kind, item, link = true, detail = false, byline = false } = Astro.props;
+---
+{kind === 'case' && (
+  <article class="proj">
+    <div class="thumb"><img src={item.img} alt={item.alt} loading="lazy" /><span class="badge">{item.badge}</span></div>
+    <div class="body">
+      <span class="metric">{item.metric}</span>
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+      {detail && <p set:html={item.detail} />}
+      {link && <a class="readlink" href="/case-studies/">Read the case study →</a>}
+    </div>
+  </article>
+)}
+{kind === 'post' && (
+  <article class="post" style={`--bar:${item.bar};--catbg:${item.catbg};--catc:${item.catc}`}>
+    <span class="cat">{item.cat}</span>
+    <h3>{item.title}</h3>
+    <p>{item.text}</p>
+    {byline ? <p class="byline">By <a href="/author/your-name/" style="color:#1E40AF;font-weight:700">Your Name</a> · Demo article</p> : link && <a class="readlink" href={item.href}>Read more →</a>}
+  </article>
+)}
+{kind === 'quote' && (
+  <figure class="quote-card" style="margin:0">
+    <div class="qm">“</div><div class="stars">★★★★★</div>
+    <blockquote>{item.quote}</blockquote>
+    <figcaption><div class="name">{item.name}</div><div class="role">{item.role}</div></figcaption>
+  </figure>
+)}
