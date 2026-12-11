@@ -1,0 +1,13 @@
+---
+interface Props { num: string; title: string; text: string; accent: string; href: string; chips?: string[]; icon?: string; grad?: string; bar?: string; tint?: string; chip?: string; numColor?: string; arrow?: string }
+const { num, title, text, accent, href, chips = [], icon = '✦', grad = 'from-navy-950 to-royal-600', bar = 'from-gold-400 to-amber-500', tint = 'bg-white', chip = 'bg-slate-100 text-slate-700', numColor = 'text-slate-100', arrow = 'bg-royal-600' } = Astro.props;
+---
+<a href={href} class={`group relative flex flex-col overflow-hidden rounded-3xl border border-slate-100 ${tint} p-6 pt-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl ${accent}`}>
+  <span class={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${bar}`}></span>
+  <span class={`absolute -right-2 -top-5 text-[96px] font-black leading-none transition ${numColor}`}>{num}</span>
+  <span class={`relative inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${grad} text-2xl font-black text-white shadow-lg`}>{icon}</span>
+  <h3 class="relative mt-5 text-xl font-extrabold text-navy-950">{title}</h3>
+  <p class="relative mt-2 flex-1 text-sm leading-relaxed text-slate-600">{text}</p>
+  {chips.length > 0 && <div class="relative mt-4 flex flex-wrap gap-1.5">{chips.map((c) => <span class={`rounded-full px-2.5 py-1 text-xs font-bold ${chip}`}>{c}</span>)}</div>}
+  <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy-950">Learn more <span class={`inline-flex h-8 w-8 items-center justify-center rounded-full ${arrow} text-white transition group-hover:translate-x-1`} aria-hidden="true">→</span></span>
+</a>

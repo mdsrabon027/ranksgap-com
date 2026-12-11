@@ -1,0 +1,4 @@
+# Pre-launch: keep search engines out (user asked for NOINDEX for now).
+# When the site goes live, replace this with:  User-agent: *  Allow: /
+User-agent: *
+Disallow: /
